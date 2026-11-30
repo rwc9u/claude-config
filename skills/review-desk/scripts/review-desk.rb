@@ -585,6 +585,7 @@ module ReviewDesk
       FileUtils.mkdir_p(REPO_LOCK_DIR)
       created = File.open(Transition.repo_lock_path(repo), File::RDWR | File::CREAT) do |lock|
         lock.flock(File::LOCK_EX)
+        point_gh_default(repo)
         timed("prepare #{key}") { system("wt", "-C", checkout_dir(repo), "switch", "pr:#{number}", "--no-cd") }
       end
       return true if created
@@ -598,6 +599,16 @@ module ReviewDesk
     end
 
     private
+
+    # `wt switch pr:N` looks PRs up in gh's default repo, which a fork clone may point at upstream.
+    def point_gh_default(repo)
+      dir = checkout_dir(repo)
+      current, = Open3.capture3("gh", "repo", "set-default", "--view", chdir: dir)
+      return if current.strip.casecmp?(repo)
+
+      puts "Pointing gh's default repo in #{dir} at #{repo} (was #{current.strip.empty? ? "unset" : current.strip})"
+      system("gh", "repo", "set-default", repo, chdir: dir, out: File::NULL)
+    end
 
     # Tabs are listed under the state lock, so a start click can't spawn one between listing and transitions.
     def merge_tick(state, candidates, facts_by_key)
