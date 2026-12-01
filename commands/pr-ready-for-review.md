@@ -13,15 +13,9 @@ You are tasked with marking the current branch's pull request as ready for revie
    - Use `GH_PAGER="" gh pr ready <pr_number>` to convert from draft to ready state
    - This command will fail gracefully if the PR is already in ready state
 
-3. **Add the run-ci label** (kajabi-products repo only):
-   - **Only** if the current repository is `kajabi-products`, use `GH_PAGER="" gh pr edit <pr_number> --add-label "run-ci"` to trigger CI
-   - This label tells the CI system to run the full test suite
-   - **Skip this step entirely** for all other repositories
-
-4. **Provide feedback**:
+3. **Provide feedback**:
    - Show the PR number and URL
    - Confirm that the PR is now ready for review
-   - If in kajabi-products, confirm that CI has been triggered
 
 ## Example Commands
 
@@ -34,9 +28,6 @@ GH_PAGER="" gh pr list --head <branch> --json number,url --jq '.[0]'
 
 # Mark as ready
 GH_PAGER="" gh pr ready <pr_number>
-
-# Add run-ci label (kajabi-products repo only)
-GH_PAGER="" gh pr edit <pr_number> --add-label "run-ci"
 ```
 
 ## Important Notes
@@ -44,4 +35,4 @@ GH_PAGER="" gh pr edit <pr_number> --add-label "run-ci"
 - The `GH_PAGER=""` prefix disables the pager for non-interactive execution
 - The PR must exist before running this command (use `/create-pr` first if needed)
 - If the PR is already ready (not a draft), the `gh pr ready` command may show a warning but won't fail
-- The "run-ci" label is specific to the kajabi-products repository — do not add it in other repos
+- Do not add `run-ci` in kajabi-products: marking a main-based PR ready starts its CI pipeline, and the label does nothing on a ready PR

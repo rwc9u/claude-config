@@ -74,11 +74,12 @@ thread "gets a response," a 👍 satisfies it.
   - **Stacked PRs**: Create ready for review, not draft, so they can be approved ahead of merging. State the merge order instead: "Don't merge until the prior PR has been merged."
   - **Override**: Can explicitly request draft or ready status regardless of base branch
 - **Always assign to rwc9u** unless explicitly stated otherwise
-- **CI Label (`run-ci`) Rules** (kajabi-products repo only):
-  - **Only applies** when working in the `kajabi-products` repository. Do not offer or add `run-ci` in any other repo.
-  - **Prompt** whether `run-ci` label should be added
-  - **Do NOT add** `run-ci` label when PR is based off any other branch or stacked on another PR
-  - **Override**: Can still explicitly request to add/remove `run-ci` label regardless of base branch
+- **CI Label Rules** (kajabi-products repo only; never offer or add these labels in another repo):
+  - **Ready PR based on `main`**: add no CI label. It runs smart selection on every push, and `run-ci` changes nothing there.
+  - **Draft PR based on `main`**: specs do not run by default. **Prompt** whether to add `run-ci`, which runs one smart-selection pass on the pipeline the label starts (not on later pushes).
+  - **Stacked PR** (base is not `main`): do not add `run-ci` unless explicitly requested.
+  - **`run-full-suite`**: forces every spec past every lane. Only on explicit request.
+  - **Override**: explicit requests to add/remove a label win regardless of base branch or draft state
   - Examples of explicit requests: "run CI", "trigger CI", "add CI", "test with CI"
 - **Always open PR in browser** after creation using `gh pr view <number> --web`
 
