@@ -123,15 +123,14 @@ This goes in the PR description (section 6), so verify it; do not guess.
 
 - Conventional commit, two-paragraph body wrapped at 80, with the
   `Co-Authored-By` line.
-- `gh pr create --draft --assignee rwc9u --label run-full-suite`, using the
-  PR template without the Checklist. `run-full-suite`, not `run-ci`: a fix to
-  `main` gets every spec, not smart selection. No hard wraps in the body. "No specific
+- `gh pr create --draft --assignee rwc9u --label run-ci`, using the PR
+  template without the Checklist. No hard wraps in the body. "No specific
   Linear ticket" plus how it was found.
 - In the Description, say how the failure reached `main`: the introducing PR
   and why its CI was green, from "How it got into main" above. One or two
   sentences, stated as fact only where verified.
 - Add `run-smart-analysis` when the change touches the Smarter Testing
-  analysis job, since `run-full-suite` does not exercise it.
+  analysis job, since `run-ci` does not exercise it.
 - Keep open questions out of the PR body. They go in the DM.
 - Open it with `gh pr view <n> --web`.
 
